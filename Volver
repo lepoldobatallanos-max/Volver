@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Volvamos a conocernos 💞</title>
+<style>
+  body {
+    background: linear-gradient(135deg, #ffd6e8, #ffe6f7);
+    font-family: "Comic Sans MS", cursive, sans-serif;
+    text-align: center;
+    overflow: hidden;
+    height: 100vh;
+    margin: 0;
+  }
+
+  h1 {
+    color: #ff4081;
+    margin-top: 80px;
+    font-size: 2.2em;
+    animation: pop 1s ease-in-out;
+  }
+
+  p {
+    font-size: 1.2em;
+    color: #444;
+    margin: 20px;
+  }
+
+  button {
+    background-color: #ff4081;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.2em;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 15px;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background-color: #ff6699;
+    transform: scale(1.1);
+  }
+
+  #no {
+    position: absolute;
+  }
+
+  .heart {
+    position: fixed;
+    color: #ff4081;
+    animation: float 6s linear infinite;
+    font-size: 20px;
+    opacity: 0.8;
+  }
+
+  @keyframes float {
+    from { transform: translateY(100vh) scale(1); opacity: 1; }
+    to { transform: translateY(-10vh) scale(0.5); opacity: 0; }
+  }
+
+  @keyframes pop {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  /* Corazones que aparecen al aceptar */
+  .burst {
+    position: absolute;
+    animation: burst 1.5s ease-out forwards;
+    color: #ff4081;
+    font-size: 20px;
+  }
+
+  @keyframes burst {
+    0% { transform: scale(0.5) translate(0, 0); opacity: 1; }
+    100% { transform: scale(1.5) translate(var(--x), var(--y)); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+  <h1>💌 Hola, Cielo 💌</h1>
+  <p>Estuve pensando... ¿qué tal si nos damos otra oportunidad para <b>volver a conocernos</b>? 😏</p>
+  <p>Sin prisas, sin filtros... y con muchas risas. 💕</p>
+
+  <button onclick="aceptar()">Sí, quiero 💞</button>
+  <button id="no">No (aunque sé que sí quieres 😜)</button>
+
+  <audio id="musica" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/10/18/audio_f9b78cf3cc.mp3?filename=romantic-background-ambient-118334.mp3" type="audio/mp3">
+  </audio>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const musica = document.getElementById("musica");
+
+    // Botón que escapa
+    noBtn.addEventListener("mouseover", () => {
+      noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+      noBtn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+    });
+
+    // Corazones flotando constantemente
+    function crearCorazon() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 10 + "px";
+      heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+    setInterval(crearCorazon, 300);
+
+    // Explosión de corazones al aceptar
+    function explosion(x, y) {
+      for (let i = 0; i < 15; i++) {
+        const h = document.createElement("div");
+        h.classList.add("burst");
+        h.innerHTML = "💖";
+        h.style.left = x + "px";
+        h.style.top = y + "px";
+        h.style.setProperty("--x", `${(Math.random() - 0.5) * 200}px`);
+        h.style.setProperty("--y", `${(Math.random() - 0.5) * 200}px`);
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 1500);
+      }
+    }
+
+    // Acción al aceptar
+    function aceptar() {
+      musica.play();
+      explosion(window.innerWidth / 2, window.innerHeight / 2);
+      setTimeout(() => {
+        document.body.innerHTML = `
+          <h1>💖 Sabía que dirías que sí, Cielo 💖</h1>
+          <p>Entonces... ¿cuándo empezamos esta segunda temporada? 🎬😉</p>
+        `;
+        musica.play();
+        setInterval(crearCorazon, 300);
+      }, 500);
+    }
+  </script>
+</body>
+</html>
